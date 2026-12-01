@@ -22,3 +22,5 @@ CLAUDE.local.md
 
 
 *.bbprojectd/
+
+**/.claude/settings.local.json
