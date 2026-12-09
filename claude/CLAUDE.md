@@ -25,9 +25,13 @@ Use Canadian spelling in all prose that you author — issues, docs, PR/commit t
 This is my working computer, shared with other sessions. Clean up what you start.
 
 - Give temporary diagnostics a finite runtime and an output limit. Stop your own processes and verify they exited. Never use blanket `pkill` or `killall` by executable name.
-- Reuse a task's dedicated simulator across test runs. Shut it down when the task is done with it,
-  and delete any temporary simulator you created. Only touch simulators you own and report cleanup
-  in your final message. See the [shared-machine skill](skills/shared-machine/SKILL.md).
+- Group related local tests into one invocation when practical. If a task needs several test runs,
+  boot its dedicated simulator before the first run and reuse it for the batch. Xcode can shut down
+  a simulator it booted, so pinning a destination alone can still lead to a cold boot on each run.
+- Shut down simulators you booted when the task no longer needs them. Check their state first if
+  the test runner may have shut them down already. Shut down idle simulators during waits for CI or
+  review. Delete temporary simulators you created and report cleanup in your final message. Leave
+  simulators owned by other sessions alone. See the [shared-machine skill](skills/shared-machine/SKILL.md).
 - Ask before artificial stress.
 
 ## Shell is zsh, not bash
@@ -70,10 +74,14 @@ workspace from the first command, or stop and ask.
 
 **Every agent gets its own workspace, never shared.** The main session is an agent too, and so is
 each subagent it spawns: one workspace per agent, no exceptions. The main session doesn't edit inside
-a subagent's workspace, and no subagent uses the main session's or another subagent's. Reuse your
-own workspace and build outputs when resuming the same change, including after handing back a draft
-PR. When following up on another agent's change, create your own workspace off its bookmark.
-A subagent's brief should tell it to create its own with `jj workspace add`.
+a subagent's workspace, and no subagent uses the main session's or another subagent's. When following
+up on another agent's change, create your own workspace off its bookmark. A subagent's brief should
+tell it to create its own with `jj workspace add`.
+
+**Keep your workspace and build outputs for PR follow-up.** If you open a draft PR while tests,
+fixes or other requested work are pending, continue that work in your own workspace. Keep the
+workspace and its build outputs, including Xcode DerivedData, available after handing back a draft.
+Reuse both when you resume the same change.
 
 ## jj (jujutsu VCS)
 
