@@ -25,7 +25,9 @@ Use Canadian spelling in all prose that you author — issues, docs, PR/commit t
 This is my working computer, shared with other sessions. Clean up what you start.
 
 - Give temporary diagnostics a finite runtime and an output limit. Stop your own processes and verify they exited. Never use blanket `pkill` or `killall` by executable name.
-- Shut down the simulators you boot and delete the ones you create. Only touch your own, and say which in your final message.
+- Reuse a task's dedicated simulator across test runs. Shut it down when the task is done with it,
+  and delete any temporary simulator you created. Only touch simulators you own and report cleanup
+  in your final message. See the [shared-machine skill](skills/shared-machine/SKILL.md).
 - Ask before artificial stress.
 
 ## Shell is zsh, not bash
@@ -68,8 +70,9 @@ workspace from the first command, or stop and ask.
 
 **Every agent gets its own workspace, never shared.** The main session is an agent too, and so is
 each subagent it spawns: one workspace per agent, no exceptions. The main session doesn't edit inside
-a subagent's workspace, and no subagent uses the main session's or another subagent's. Follow-up work
-on an existing branch goes in a fresh workspace off its bookmark, not in one an agent is still using.
+a subagent's workspace, and no subagent uses the main session's or another subagent's. Reuse your
+own workspace and build outputs when resuming the same change, including after handing back a draft
+PR. When following up on another agent's change, create your own workspace off its bookmark.
 A subagent's brief should tell it to create its own with `jj workspace add`.
 
 ## jj (jujutsu VCS)
