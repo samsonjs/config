@@ -109,9 +109,16 @@ Each diagram shows one kind of thing. Structure (who creates or holds what, how 
 
 ## Code Comments
 
-**THIS NOTE ABOUT CODE COMMENTS IS VERY IMPORTANT**
+Add code comments sparingly. Focus on why something is done, especially for complex logic, rather than what is done. Only add high-value comments if necessary for clarity or if requested by the user.
 
-Add code comments sparingly. Focus on why something is done, especially for complex logic, rather than what is done. Only add high-value comments if necessary for clarity or if requested by the user. Do not edit comments that are seperate from the code you are changing. *NEVER* talk to the user or describe your changes through comments. Documentation comments (YARD, Rubydoc, etc.) are excluded from this — those are still expected and good.
+### Say it plainly
+
+Comments and doc comments should be easy to understand. Nobody wants to decipher a cryptic phrase.
+
+- **Name who does what, in the active voice.** "It doesn't cancel the transport's tasks", not "The transport keeps any work it has." A passive or indirect sentence leaves the reader to work out who acts and whether anything happens at all.
+- **State what a call does *not* do when a reader would assume it does.** Cleanup, cancellation, persistence and retries are the usual ones. Say it in the negative and point to what does: "Doesn't delete the files; `clear()` does."
+- **Say the concrete thing, not a stand-in.** "When the system restarts a dropped request from the beginning, it reports fewer bytes", not "A request that starts over reports fewer for a while." Avoid coined nouns ("transfer", "adopted", "everything goes") unless the code uses them too.
+- **Only name callers or situations that are true.** "For sign-out and environment switches" is a claim to check against the callers, not a guess. Leave it out if unsure.
 
 ## Code Style (General)
 
