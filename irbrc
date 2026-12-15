@@ -9,7 +9,7 @@ HISTFILE = "~/.irb_history"
 MAXHISTSIZE = 10000
 begin
   histfile = File::expand_path(HISTFILE)
-  if File::exists?(histfile)
+  if File.exist?(histfile)
     lines = IO::readlines(histfile).collect { |line| line.chomp }
     puts "Read #{lines.length} saved history commands from '#{histfile}'." if $VERBOSE
     Readline::HISTORY.push(*lines)

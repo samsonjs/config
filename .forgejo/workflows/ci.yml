@@ -142,7 +142,7 @@ jobs:
     name: Lint workflows
     runs-on: docker
     container:
-      image: docker.io/library/ruby:4.0
+      image: docker.io/library/ruby:4.1.0-preview2
     timeout-minutes: 5
     steps:
       - name: Check out
