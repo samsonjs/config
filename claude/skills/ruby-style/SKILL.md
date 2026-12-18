@@ -8,7 +8,7 @@ description: Personal Ruby preferences. Load before writing, editing or reviewin
 Don't try to maintain compatibility with older Ruby versions unless absolutely necessary, or supported by the project because it's a library/gem and supports older versions of Ruby. However Ruby 2.x and older are all EOL and unsupported so use all the modern Ruby 3.4+ features unless otherwise instructed.
 
 - Assume Ruby >= 3.4 everywhere — use modern features and syntax freely (`it` block param, `Data.define`, pattern matching, etc.). Don't pin to an exact version; just target 3.4-or-greater all the time.
-- If you hit an old macOS system Ruby (e.g. 2.6), that's the wrong interpreter, not a reason to write older code — try `rbenv` (or the project's version manager) to get onto 3.4+ first.
+- If you hit an old macOS system Ruby (e.g. 2.6), that's the wrong interpreter, not a reason to write older code — try `rv` (or the project's version manager) to get onto 3.4+ first.
 - Use `it` as an implicit single block param for simple cases:
   ```ruby
   things.select { it.answer == 42 }

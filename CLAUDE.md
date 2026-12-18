@@ -31,7 +31,7 @@ brew bundle install
 
 The `Brewfile` contains essential development tools like:
 - CLI tools: gh, jq, ripgrep, difftastic, terraform, awscli
-- Development environments: rbenv/rv, direnv
+- Development environments: rv, direnv
 - Utilities: parallel, llm
 
 ## Shell Configuration
@@ -67,7 +67,7 @@ Key features:
 - Extensive git aliases (a, c, co, d, s, etc.)
 - Smart directory navigation with auto-cd
 - History management with 2M line buffer
-- Ruby/rbenv/rv and Python/pyenv integration
+- Ruby/rv and Python/pyenv integration
 - iOS device control functions via `devicectl.sh`
 
 Notable aliases:

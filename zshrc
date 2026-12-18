@@ -31,9 +31,6 @@ fi
 if command_exists rv; then
     eval "$(rv shell init zsh)"
 fi
-if command_exists rbenv; then
-    eval "$(rbenv init -)"
-fi
 if [ -s "$HOME/.nvm/nvm.sh" ]; then
     export NVM_DIR="$HOME/.nvm"
     source "$NVM_DIR/nvm.sh"
